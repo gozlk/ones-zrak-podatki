@@ -23,7 +23,7 @@ Design
      replaced atomically, so a killed run never leaves a truncated CSV.
 
 The 7-day feed keeps every hour for a week, so a missed run costs nothing: the
-next run re-reads the last 24 hours and picks up whatever was skipped.
+next run re-reads the last 5 days and picks up whatever was skipped.
 """
 
 from __future__ import annotations
@@ -113,7 +113,7 @@ URNI = Feed(
     key_column="datum_cas",
     date_tag="datum_do",
     is_hourly=True,
-    history_days=1,
+    history_days=5,
     scrape_delay_pattern="H+49",
     column_names=("pm10", "pm2.5", "o3", "no2", "nox", "so2", "co", "benzen"),
 )
